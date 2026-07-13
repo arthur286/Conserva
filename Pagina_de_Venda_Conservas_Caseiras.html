@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conservas Caseiras — Kit Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211f1a;
+    --cream:#f7f0df;
+    --paper:#fffaf0;
+    --green-deep:#26402f;
+    --green-mid:#365b44;
+    --mustard:#e3a530;
+    --mustard-dk:#c78620;
+    --paprika:#c33f27;
+    --sage:#8fa686;
+    --line: rgba(33,31,26,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--mustard); color:var(--ink);
+    font-weight:700; font-size:17px;
+    padding:16px 30px; border-radius:100px;
+    border:none; cursor:pointer;
+    box-shadow:0 4px 0 var(--mustard-dk);
+    transition:transform .15s ease, box-shadow .15s ease;
+    text-decoration:none;
+  }
+  .btn:hover{ transform:translateY(2px); box-shadow:0 2px 0 var(--mustard-dk); }
+  .btn.ghost{
+    background:transparent; color:#fff; box-shadow:none;
+    border:2px solid rgba(255,255,255,0.4);
+  }
+  .btn.ghost:hover{ border-color:#fff; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 140% at 15% 0%, var(--green-mid) 0%, var(--green-deep) 55%, #1a2b20 100%);
+    color:#fdf9ee;
+    padding:130px 0 100px 0;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1.5px, transparent 1.5px);
+    background-size:20px 20px;
+    opacity:0.5;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .hero .eyebrow{ color:var(--mustard); }
+  .hero h1{
+    font-size:56px; line-height:1.04; margin:22px 0 22px 0; color:#fff;
+  }
+  .hero h1 em{ font-style:italic; color:var(--mustard); font-weight:600; }
+  .hero p.lede{
+    font-size:18px; color:rgba(253,249,238,0.82); max-width:520px; margin-bottom:34px;
+  }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .hero-note{ margin-top:18px; font-size:13.5px; color:rgba(253,249,238,0.6); }
+
+  .jar-stage{ position:relative; height:460px; }
+  .jar{ position:absolute; }
+  .jar-big{ width:230px; right:40px; top:10px; animation:float1 6s ease-in-out infinite; }
+  .jar-small{ width:140px; right:250px; top:170px; animation:float2 7s ease-in-out infinite; }
+  .jar-label-float{
+    position:absolute; right:10px; bottom:20px; width:150px;
+    transform:rotate(-8deg);
+    animation:float3 5.5s ease-in-out infinite;
+  }
+  @keyframes float1{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  @keyframes float2{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+  @keyframes float3{ 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-8px) rotate(-4deg)} }
+
+  /* marquee strip */
+  .marquee{
+    background:var(--paprika); color:#fff; overflow:hidden; white-space:nowrap;
+    padding:13px 0; border-top:1px solid rgba(0,0,0,0.08); border-bottom:1px solid rgba(0,0,0,0.08);
+  }
+  .marquee-track{ display:inline-block; animation:scroll 26s linear infinite; font-weight:700; font-size:14px; letter-spacing:1px; }
+  .marquee-track span{ margin:0 26px; text-transform:uppercase; }
+  @keyframes scroll{ 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* -------------- SECTION GENERIC -------------- */
+  section{ padding:96px 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head .eyebrow{ color:var(--paprika); }
+  .section-head h2{ font-size:38px; margin-top:14px; color:var(--ink); }
+  .section-head p{ font-size:16.5px; color:#514c40; margin-top:14px; }
+
+  /* problem */
+  .problem-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .problem-card{
+    background:var(--paper); border-radius:18px; padding:32px 28px;
+    border:1px solid var(--line);
+  }
+  .problem-card .mark{ font-family:'Fraunces',serif; font-size:38px; color:var(--paprika); font-weight:700; }
+  .problem-card h3{ font-size:19px; margin:14px 0 10px 0; }
+  .problem-card p{ font-size:14.5px; color:#5b5648; }
+
+  /* what's included */
+  .included{ background:var(--green-deep); color:#fdf9ee; }
+  .included .section-head .eyebrow{ color:var(--mustard); }
+  .included .section-head h2{ color:#fff; }
+  .included .section-head p{ color:rgba(253,249,238,0.75); }
+  .cards4{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .prod-card{
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.14);
+    border-radius:16px; padding:26px 22px; transition:transform .2s ease, background .2s ease;
+  }
+  .prod-card:hover{ transform:translateY(-6px); background:rgba(255,255,255,0.07); }
+  .mini-cover{
+    height:130px; border-radius:8px; margin-bottom:18px;
+    display:flex; align-items:flex-end; padding:12px;
+    background:linear-gradient(160deg, #33513f, #1c2f22);
+    border:1px solid rgba(255,255,255,0.14);
+  }
+  .mini-cover span{ font-family:'Fraunces',serif; font-weight:700; font-size:14px; color:var(--mustard); line-height:1.2; }
+  .prod-card h3{ font-size:17px; color:#fff; margin-bottom:8px; }
+  .prod-card p{ font-size:13.5px; color:rgba(253,249,238,0.7); }
+
+  /* bonus rotulos */
+  .bonus{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; }
+  .label-grid-demo{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .demo-label{
+    background:var(--paper); border-radius:10px; padding:16px 18px;
+    border-top:4px solid var(--sage); box-shadow:0 6px 18px rgba(38,64,47,0.08);
+    transform:rotate(var(--r,0deg));
+  }
+  .demo-label:nth-child(2){ --r:1.2deg; border-top-color:var(--paprika); }
+  .demo-label:nth-child(3){ --r:-1deg; }
+  .demo-label:nth-child(4){ --r:0.8deg; border-top-color:var(--mustard); }
+  .demo-label h4{ font-family:'Fraunces',serif; font-size:15px; margin-bottom:6px; }
+  .demo-label p{ font-size:11.5px; color:#6a6455; line-height:1.4; }
+  .bonus-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--paprika); color:#fff; font-weight:700; font-size:12.5px;
+    padding:8px 16px; border-radius:100px; margin-bottom:18px;
+  }
+
+  /* for whom */
+  .whom{ background:var(--paper); }
+  .whom-list{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px 40px; margin-top:10px; }
+  .whom-item{ display:flex; gap:16px; align-items:flex-start; }
+  .whom-check{
+    width:30px; height:30px; min-width:30px; border-radius:50%;
+    background:var(--sage); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+  }
+  .whom-item p{ font-size:15.5px; color:#3a3628; padding-top:4px; }
+
+  /* pricing / signature */
+  .pricing{
+    background:var(--green-deep); color:#fff; text-align:center; position:relative; overflow:hidden;
+  }
+  .pricing::before{
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1.5px, transparent 1.5px);
+    background-size:20px 20px;
+  }
+  .pricing-inner{ position:relative; z-index:2; max-width:640px; margin:0 auto; }
+  .pricing .eyebrow{ color:var(--mustard); justify-content:center; width:100%; }
+  .pricing h2{ font-size:38px; color:#fff; margin:16px 0 8px 0; }
+  .pricing p.sub{ color:rgba(253,249,238,0.75); font-size:16px; margin-bottom:44px; }
+
+  .label-tag{
+    position:relative; width:300px; margin:0 auto 40px auto;
+    background:#f3e7c9; border-radius:6px; padding:34px 20px 26px 20px;
+    box-shadow:0 14px 30px rgba(0,0,0,0.35);
+    transform:rotate(-3deg);
+  }
+  .label-tag::before{
+    content:""; position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    width:2px; height:24px; background:#8a7a52;
+  }
+  .label-tag::after{
+    content:""; position:absolute; top:-18px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%; border:2px solid #8a7a52; background:#f3e7c9;
+  }
+  .label-tag .was{ font-size:13px; color:#8a7357; text-decoration:line-through; }
+  .label-tag .price{ font-family:'Fraunces',serif; font-weight:700; font-size:48px; color:var(--paprika); margin:4px 0; }
+  .label-tag .price sup{ font-size:20px; top:-16px; }
+  .label-tag .note{ font-family:'Caveat', cursive; font-size:20px; color:var(--green-deep); font-weight:700; }
+
+  .pricing .btn{ font-size:19px; padding:19px 42px; }
+  .pricing-includes{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:12px 28px; margin-top:34px;
+    font-size:13.5px; color:rgba(253,249,238,0.75);
+  }
+  .pricing-includes span{ display:flex; align-items:center; gap:8px; }
+  .guarantee{ margin-top:30px; font-size:13px; color:rgba(253,249,238,0.55); }
+
+  /* faq */
+  .faq{ max-width:760px; margin:0 auto; }
+  .faq-item{ border-bottom:1px solid var(--line); padding:22px 0; cursor:pointer; }
+  .faq-item summary{ list-style:none; display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:16.5px; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item .plus{ font-size:22px; color:var(--paprika); transition:transform .2s ease; }
+  .faq-item[open] .plus{ transform:rotate(45deg); }
+  .faq-item p{ margin-top:12px; font-size:14.5px; color:#5b5648; max-width:640px; }
+
+  footer{ background:#1a2b20; color:rgba(253,249,238,0.55); text-align:center; padding:44px 0; font-size:13px; }
+  footer strong{ color:#fff; }
+
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .jar-stage{ height:260px; margin-top:20px;}
+    .jar-big{ right:10px; width:170px;}
+    .jar-small{ right:170px; top:90px; width:100px;}
+    .hero h1{ font-size:38px; }
+    .problem-grid, .cards4, .whom-list{ grid-template-columns:1fr; }
+    .bonus{ grid-template-columns:1fr; }
+    section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">✦ Kit Digital · Conservas Caseiras</span>
+      <h1>De potinho de<br>vidro a <em>negócio</em><br>de verdade.</h1>
+      <p class="lede">Os 4 guias que ensinam a esterilizar com segurança, precificar sem prejuízo, vender todo
+      mês e rotular como um produto de boutique — tudo o que você precisa pra tirar suas conservas artesanais
+      da cozinha e colocar no mercado.</p>
+      <div class="hero-ctas">
+        <a href="#preco" class="btn">Quero o kit completo →</a>
+        <a href="#incluso" class="btn ghost">Ver o que vem dentro</a>
+      </div>
+      <div class="hero-note">100 rótulos prontos · guia de precificação · guia de vendas · guia de esterilização</div>
+    </div>
+    <div class="jar-stage">
+      <svg class="jar jar-big" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="70" width="172" height="176" rx="18" fill="#2c4433" stroke="#e3a530" stroke-width="3"/>
+        <rect x="0" y="34" width="200" height="44" rx="10" fill="#c78620"/>
+        <rect x="34" y="120" width="132" height="18" rx="9" fill="#c33f27" opacity="0.85"/>
+        <rect x="34" y="150" width="132" height="18" rx="9" fill="#e3a530" opacity="0.7"/>
+        <rect x="34" y="180" width="132" height="18" rx="9" fill="#8fa686" opacity="0.7"/>
+        <circle cx="60" cy="216" r="8" fill="#c78620"/>
+        <circle cx="100" cy="222" r="8" fill="#c78620"/>
+        <circle cx="140" cy="216" r="8" fill="#c78620"/>
+      </svg>
+      <svg class="jar jar-small" viewBox="0 0 140 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="50" width="120" height="128" rx="14" fill="#2c4433" stroke="#8fa686" stroke-width="3"/>
+        <rect x="0" y="24" width="140" height="32" rx="8" fill="#8fa686"/>
+        <path d="M20 90 Q35 74 50 90 Q65 106 80 90 Q95 74 110 90" stroke="#e3a530" stroke-width="3" fill="none"/>
+        <path d="M20 118 Q35 102 50 118 Q65 134 80 118 Q95 102 110 118" stroke="#e3a530" stroke-width="3" fill="none"/>
+        <path d="M20 146 Q35 130 50 146 Q65 162 80 146 Q95 130 110 146" stroke="#e3a530" stroke-width="3" fill="none"/>
+      </svg>
+      <svg class="jar-label-float" viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="156" height="96" rx="6" fill="#f3e7c9" stroke="#c78620" stroke-width="2"/>
+        <text x="80" y="42" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="#26402f">Picles</text>
+        <text x="80" y="62" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="#26402f">Caseiro</text>
+        <line x1="30" y1="76" x2="130" y2="76" stroke="#c78620" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>★ Guia de Esterilização</span><span>★ Guia de Vendas</span><span>★ Guia de Precificação</span><span>★ 100 Rótulos Prontos</span>
+    <span>★ Guia de Esterilização</span><span>★ Guia de Vendas</span><span>★ Guia de Precificação</span><span>★ 100 Rótulos Prontos</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O problema</span>
+      <h2>Fazer conserva boa é fácil. Transformar isso em renda é que trava a maioria.</h2>
+      <p>Você já sabe cozinhar. O que falta geralmente não é receita — é saber precificar sem perder dinheiro,
+      vender com consistência e entregar um produto seguro, com aparência de marca.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="mark">?</div>
+        <h3>"Será que esse pote vai estragar?"</h3>
+        <p>Sem saber a proporção certa de vinagre e o processo correto de banho-maria, todo lote é uma aposta —
+        e o risco de botulismo é real quando a acidez fica fora do ponto.</p>
+      </div>
+      <div class="problem-card">
+        <div class="mark">$</div>
+        <h3>"Não sei quanto cobrar"</h3>
+        <p>Entre o vegetal da safra, o vidro, a tampa nova, o rótulo e a sua própria hora de trabalho, é fácil
+        vender por menos do que realmente custa — e trabalhar de graça sem perceber.</p>
+      </div>
+      <div class="problem-card">
+        <div class="mark">↻</div>
+        <h3>"Vendo bem só às vezes"</h3>
+        <p>Sem canal de venda definido, sem calendário de datas comemorativas e sem apresentação caprichada,
+        as vendas dependem de sorte — não de estratégia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="included" id="incluso">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O que vem no kit</span>
+      <h2>Quatro guias. Um só objetivo: seu próximo lote virar lucro.</h2>
+      <p>Material direto ao ponto, pensado pra quem produz em casa e quer profissionalizar sem complicar.</p>
+    </div>
+    <div class="cards4">
+      <div class="prod-card">
+        <div class="mini-cover"><span>Guia de<br>Esterilização</span></div>
+        <h3>Segurança em 1º lugar</h3>
+        <p>pH seguro, proporção de vinagre, passo a passo do banho-maria e como verificar se o vácuo formou
+        de verdade.</p>
+      </div>
+      <div class="prod-card">
+        <div class="mini-cover"><span>Como<br>Precificar</span></div>
+        <h3>Preço que dá lucro</h3>
+        <p>Cálculo completo de insumos, embalagem e mão de obra — com exemplo prático linha a linha, do custo
+        ao markup.</p>
+      </div>
+      <div class="prod-card">
+        <div class="mini-cover"><span>Guia de<br>Vendas</span></div>
+        <h3>Vender todo mês</h3>
+        <p>Apresentação que vende sozinha, canais certos, kits de presente e o calendário de datas
+        comemorativas do ano.</p>
+      </div>
+      <div class="prod-card">
+        <div class="mini-cover"><span>100 Rótulos<br>Prontos</span></div>
+        <h3>Pronto pra imprimir</h3>
+        <p>100 etiquetas com ingredientes, validade e alérgenos já diagramados — picles, antepastos, chutneys
+        e muito mais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section>
+  <div class="wrap bonus">
+    <div>
+      <span class="bonus-badge">Bônus incluso</span>
+      <h2 style="font-size:34px; margin-bottom:16px;">100 rótulos que já saem prontos pra colar no pote</h2>
+      <p style="font-size:15.5px; color:#514c40; margin-bottom:20px;">Nada de abrir um editor de imagem do zero.
+      Cada etiqueta já vem com ingredientes, prazo de validade fechado e refrigerado, e aviso de alérgeno quando
+      necessário — é só preencher data e peso e imprimir.</p>
+      <p style="font-size:15.5px; color:#514c40;">Organizados em 5 categorias: picles clássicos, antepastos em
+      óleo, chutneys e relishes, conservas de luxo e condimentos/sais aromatizados.</p>
+    </div>
+    <div class="label-grid-demo">
+      <div class="demo-label"><h4>Picles de Pepino Clássico</h4><p>Pepino, vinagre de maçã, açúcar, sal, mostarda.<br>Conserv.: 1 ano (fechado)</p></div>
+      <div class="demo-label"><h4>Chutney de Manga</h4><p>Manga, açúcar demerara, vinagre de maçã, gengibre.<br>Conserv.: 1 ano (fechada)</p></div>
+      <div class="demo-label"><h4>Alho Negro Confitado</h4><p>Alho negro, azeite extra virgem, sal.<br>Conserv.: 6 meses (fechada)</p></div>
+      <div class="demo-label"><h4>Sal de Ervas da Toscana</h4><p>Sal grosso, alecrim, sálvia, alho, limão siciliano.<br>Conserv.: 1 ano</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="whom">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pra quem é</span>
+      <h2>Feito pra quem já produz — ou está prestes a começar</h2>
+    </div>
+    <div class="whom-list">
+      <div class="whom-item"><div class="whom-check">✓</div><p>Você já vende conservas para amigos e família e quer profissionalizar o processo.</p></div>
+      <div class="whom-item"><div class="whom-check">✓</div><p>Você quer começar a vender mas não sabe se está fazendo a esterilização do jeito certo.</p></div>
+      <div class="whom-item"><div class="whom-check">✓</div><p>Você já vende, mas sente que está cobrando barato demais pelo trabalho que tem.</p></div>
+      <div class="whom-item"><div class="whom-check">✓</div><p>Você quer entrar no mercado de presentes gourmet com kits temáticos e datas comemorativas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="preco">
+  <div class="wrap pricing-inner">
+    <span class="eyebrow">Oferta de lançamento</span>
+    <h2>Leve os 4 guias hoje</h2>
+    <p class="sub">Acesso imediato em PDF. Baixe, imprima e comece a aplicar ainda no seu próximo lote.</p>
+
+    <div class="label-tag">
+      <div class="was">De R$ 97</div>
+      <div class="price"><sup>R$</sup>47</div>
+      <div class="note">pagamento único ✂</div>
+    </div>
+
+    <a href="#" class="btn">Garantir meu kit agora →</a>
+
+    <div class="pricing-includes">
+      <span>✓ Guia de Esterilização</span>
+      <span>✓ Guia de Precificação</span>
+      <span>✓ Guia de Vendas</span>
+      <span>✓ 100 Rótulos Prontos</span>
+    </div>
+    <div class="guarantee">Compra segura · acesso imediato após a confirmação do pagamento</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 48px auto; text-align:center; max-width:600px;">
+      <span class="eyebrow" style="justify-content:center; width:100%;">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item" open>
+        <summary>Preciso ter experiência prévia com conservas?<span class="plus">+</span></summary>
+        <p>Não. O Guia de Esterilização explica desde o básico de segurança alimentar (pH, proporção de
+        vinagre, banho-maria) até os detalhes que fazem diferença em quem já produz há tempos.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Os rótulos são editáveis?<span class="plus">+</span></summary>
+        <p>As 100 etiquetas já vêm com o texto pronto (ingredientes, validade, alérgenos) e espaço para você
+        preencher data de fabricação e peso líquido à mão ou com etiqueta complementar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como recebo o material?<span class="plus">+</span></summary>
+        <p>Todo o conteúdo é entregue em PDF, pronto para abrir no celular, computador ou mandar direto pra
+        gráfica.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Funciona pra qualquer tipo de conserva?<span class="plus">+</span></summary>
+        <p>Sim. Os guias cobrem picles em vinagre, antepastos em óleo, chutneys, relishes e condimentos —
+        as categorias mais vendidas no mercado de conservas artesanais.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Conservas Caseiras</strong> · Kit Digital<br>
+    Chef Beatriz Amaral — Produção Artesanal
+  </div>
+</footer>
+
+</body>
+</html>
